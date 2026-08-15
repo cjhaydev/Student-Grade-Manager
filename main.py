@@ -8,7 +8,7 @@ def add_student():
     name = input("Enter your name: ").capitalize()
 
     if student_id in students:
-        print("Student ID already exists. Please try again.")
+        print("Student ID arnlready exists. Please try again.")
         return
     if name in [student["name"] for student in students.values()]:
         print("Name already exists. Please try again.")
@@ -16,7 +16,18 @@ def add_student():
     
     students[student_id] = {
         "name": name,
-        "grades": {}
+        "average grade": {},
+        "subjects_grades": {
+    "Mathematics in the Modern World": None,
+    "Filipinohiya at Pambansang Kaunlaran": None,
+    "Calculus 1": None,
+    "Introduction to Industrial Engineering": None,
+    "Computer Fundamentals and Programming": None,
+    "Chemistry for Engineers": None,
+    "Physical Activity Towards Health and Fitness 1": None,
+    "Civic Welfare Training Service 1": None,
+    "Reserved Officer Training Corps 1": None
+},
     }
     
     with open("students.json", "w") as file:
@@ -30,7 +41,6 @@ def add_student():
 #Average Grade:
 #Grade: 98
 #----------------------------------------
-
 def view_students():
     output = []
 
@@ -41,15 +51,39 @@ def view_students():
         output.append(
         f"ID: {student_id}\n"
         f"Name: {name}\n"
-        f"Grades: {grade}")
+        f"Average Grades: {grade}")
     return print(f"{'\n\n'.join(output)}")
+
+#Student: Juan
+#Subject: Mathematics
+#Grade: 92
+def add_edit_grades():
+    
+    subjects = ['Math', 'Filipino', 'English']
+    output = []
+    for student_id, values in students.items():
+        student_id = input("Enter your student ID: ")
+        
+        name = students[student_id]['name']
+    
+        output.append(
+            f'Student: {name}\n'
+        )
+        choice = input(f'Add or update grades of {name}?: (y/n) ')
+
+        if choice == 'y':
+            subjects_grades = students[student_id]['subjects_grades']
+            print(subjects_grades)
+
+
 
 def main_menu():
     while True:
         print("\nMain Menu:")
         print("1. Add Student")
         print("2. View Students")
-        print("3. Exit")
+        print("3. Add/Edit Grades")
+        print("4. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -58,6 +92,8 @@ def main_menu():
         elif choice == "2":
             view_students()
         elif choice == "3":
+            add_edit_grades()
+        elif choice == "4":
             print("Exiting the program.")
             break
         else:

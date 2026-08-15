@@ -14,5 +14,39 @@
     "33333": {
         "name": "shala",
         "grades": {}
+    },
+    "SMDMDM": {
+        "name": "Kdkdk",
+        "grades": {}
+    },
+    "111": {
+        "name": "C-jhayy",
+        "average grade": {},
+        "subjects_grades": {
+            "Mathematics in the Modern World": null,
+            "Filipinohiya at Pambansang Kaunlaran": null,
+            "Calculus 1": null,
+            "Introduction to Industrial Engineering": null,
+            "Computer Fundamentals and Programming": null,
+            "Chemistry for Engineers": null,
+            "Physical Activity Towards Health and Fitness 1": null,
+            "Civic Welfare Training Service 1": null,
+            "Reserved Officer Training Corps 1": null
+        }
+    },
+    "555": {
+        "name": "C-jhayyyyyyyyy",
+        "average grade": {},
+        "subjects_grades": {
+            "Mathematics in the Modern World": null,
+            "Filipinohiya at Pambansang Kaunlaran": null,
+            "Calculus 1": null,
+            "Introduction to Industrial Engineering": null,
+            "Computer Fundamentals and Programming": null,
+            "Chemistry for Engineers": null,
+            "Physical Activity Towards Health and Fitness 1": null,
+            "Civic Welfare Training Service 1": null,
+            "Reserved Officer Training Corps 1": null
+        }
     }
 }
