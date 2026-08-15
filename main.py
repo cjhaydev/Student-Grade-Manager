@@ -5,7 +5,7 @@ with open("students.json", "r") as file:
 
 def add_student():
     student_id = input("Enter your student ID: ")
-    name = input("Enter your name: ")
+    name = input("Enter your name: ").capitalize()
 
     if student_id in students:
         print("Student ID already exists. Please try again.")
@@ -24,8 +24,25 @@ def add_student():
 
     print(f"Student {name} with ID {student_id} has been added.")
 
+#OUTPUT SHOULD LOOK LIKE THIS:
+
+#Student ID: Name: Student
+#Average Grade:
+#Grade: 98
+#----------------------------------------
+
 def view_students():
-    pass
+    output = []
+
+    for student_id, values in students.items():
+        name = values['name']
+        grade = values['grades']
+
+        output.append(
+        f"ID: {student_id}\n"
+        f"Name: {name}\n"
+        f"Grades: {grade}")
+    return print(f"{'\n\n'.join(output)}")
 
 def main_menu():
     while True:
