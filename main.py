@@ -3,6 +3,10 @@ import json
 with open("students.json", "r") as file:
     students = json.load(file)
 
+def save():
+    with open("students.json", "w") as file:
+            json.dump(students, file, indent=4)
+
 def add_student():
     student_id = input("Enter your student ID: ")
     name = input("Enter your name: ").capitalize()
@@ -58,13 +62,11 @@ def view_students():
 #Subject: Mathematics
 #Grade: 92
 def add_edit_grades():
-    
-    subjects = ['Math', 'Filipino', 'English']
     output = []
-    for student_id, values in students.items():
+    for student_id in students:
         student_id = input("Enter your student ID: ")
-        
         name = students[student_id]['name']
+        subject_and_grades =  students[student_id]['subjects_grades']
     
         output.append(
             f'Student: {name}\n'
@@ -72,10 +74,17 @@ def add_edit_grades():
         choice = input(f'Add or update grades of {name}?: (y/n) ')
 
         if choice == 'y':
-            subjects_grades = students[student_id]['subjects_grades']
-            print(subjects_grades)
+            for index, (subject, grade) in enumerate(subject_and_grades.items(), 1):
+                print(str(f"{index}: {subject} - {grade}"))
+               
+            update_grades = int(input("Enter number to update the grade: "))
+            subjects = list(subject_and_grades.keys())
+            key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
+            new_grade = int(input(f'Enter grades of {key}: '))
+            subject_and_grades[key] = new_grade
 
-
+            print(f"{key} has been updated successfully! New grade: {new_grade}")
+            save()
 
 def main_menu():
     while True:
