@@ -1,18 +1,31 @@
 import json
+import re
 
-with open("students.json", "r") as file:
-    students = json.load(file)
+try:
+    with open("students.json", "r") as file:
+        students = json.load(file)
+except FileNotFoundError:
+    students = {}
+
+    with open("students.json", "w") as file:
+        json.dump(students, file, indent=4)
+
 
 def save():
     with open("students.json", "w") as file:
-            json.dump(students, file, indent=4)
+        json.dump(students, file, indent=4)
 
 def add_student():
     student_id = input("Enter your student ID: ")
-    name = input("Enter your name: ").capitalize()
+    name = input("Enter your name: ").title()
+    pattern = r"[A-Za-z-]+\s[A-Za-z]\.\s[A-Za-z]+"
+
+    if not re.fullmatch(pattern, name):
+        print("Invalid name format.")
+        return False 
 
     if student_id in students:
-        print("Student ID arnlready exists. Please try again.")
+        print("Student ID already exists. Please try again.")
         return
     if name in [student["name"] for student in students.values()]:
         print("Name already exists. Please try again.")
@@ -20,7 +33,7 @@ def add_student():
     
     students[student_id] = {
         "name": name,
-        "average grade": {},
+        "average_grade": None,
         "subjects_grades": {
     "Mathematics in the Modern World": None,
     "Filipinohiya at Pambansang Kaunlaran": None,
@@ -50,7 +63,7 @@ def view_students():
 
     for student_id, values in students.items():
         name = values['name']
-        grade = values['grades']
+        grade = values['average_grade']
 
         output.append(
         f"ID: {student_id}\n"
@@ -80,7 +93,7 @@ def add_edit_grades():
             update_grades = int(input("Enter number to update the grade: "))
             subjects = list(subject_and_grades.keys())
             key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
-            new_grade = int(input(f'Enter grades of {key}: '))
+            new_grade = float(input(f'Enter grades of {key}: '))
             subject_and_grades[key] = new_grade
 
             print(f"{key} has been updated successfully! New grade: {new_grade}")
