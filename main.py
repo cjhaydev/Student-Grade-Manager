@@ -16,14 +16,20 @@ def save():
         json.dump(students, file, indent=4)
 
 def add_student():
+    pattern_of_id = r"^ST-\d{4}-\d{5}$"
     student_id = input("Enter your student ID: ")
-    name = input("Enter your name: ").title()
-    pattern = r"[A-Za-z-]+\s[A-Za-z]\.\s[A-Za-z]+"
 
-    if not re.fullmatch(pattern, name):
+    if not re.fullmatch(pattern_of_id, student_id):
+        print("Invalid ID format.")
+        return False
+
+    pattern_of_name = r"[A-Za-z-]+\s[A-Za-z]\.\s[A-Za-z]+"
+    name = input("Enter your name: ").title()
+
+    if not re.fullmatch(pattern_of_name, name):
         print("Invalid name format.")
         return False 
-
+    
     if student_id in students:
         print("Student ID already exists. Please try again.")
         return
@@ -99,13 +105,33 @@ def add_edit_grades():
             print(f"{key} has been updated successfully! New grade: {new_grade}")
             save()
 
+def search_student():
+    pattern_of_id = r"^ST-\d{4}-\d{5}$"
+    student_id = input("Enter your student ID: ")
+    
+    if not re.fullmatch(pattern_of_id, student_id):
+        print("Invalid ID format.")
+        return False
+
+    student = students.get(student_id)
+
+    if student:
+        print(f"Student: {student['name']}")
+        print("Enrolled Subjects: ")
+        for i, subject in enumerate(student['subjects_grades'], 1):
+            print(f"{i}. {subject}")
+    else:
+        print("Student not found.")
+    
+
 def main_menu():
     while True:
         print("\nMain Menu:")
         print("1. Add Student")
-        print("2. View Students")
+        print("2. View All Students")
         print("3. Add/Edit Grades")
-        print("4. Exit")
+        print("4. Search Students")
+        print("5. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -116,6 +142,8 @@ def main_menu():
         elif choice == "3":
             add_edit_grades()
         elif choice == "4":
+            search_student()
+        elif choice == "5":
             print("Exiting the program.")
             break
         else:
