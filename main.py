@@ -100,10 +100,15 @@ def add_edit_grades():
             subjects = list(subject_and_grades.keys())
             key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
             new_grade = float(input(f'Enter grades of {key}: '))
-            subject_and_grades[key] = new_grade
 
-            print(f"{key} has been updated successfully! New grade: {new_grade}")
-            save()
+            if new_grade >= 5.0:
+                print("Invalid! Grade should not be greater than 5")
+            elif new_grade < 0:
+                print("Invalid! Grade should not be less than zero")
+            else:
+                subject_and_grades[key] = new_grade
+                print(f"{key} has been updated successfully! New grade: {new_grade}")
+                save()
 
 def search_student():
     pattern_of_id = r"^ST-\d{4}-\d{5}$"
@@ -114,7 +119,7 @@ def search_student():
         return False
 
     student = students.get(student_id)
-
+    
     if student:
         print(f"Student: {student['name']}")
         print("Enrolled Subjects: ")
