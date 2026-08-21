@@ -105,38 +105,38 @@ def view_students():
 #Grade: 92
 def add_edit_grades():
     output = []
-    for student_id in students:
+    pattern_of_id = r"^ST-\d{4}-\d{5}$"
+    student_id = input("Enter your student ID: ")
+            
+    if not re.fullmatch(pattern_of_id, student_id):
+        print("Invalid ID format.")
+        return False
 
-        student_id = input("Enter your student ID: ")
-        if student_id == "":
-            print("No student ID entered.")
-            break
-        
-        name = students[student_id]['name']
-        subject_and_grades =  students[student_id]['subjects_grades']
+    name = students[student_id]['name']
+    subject_and_grades =  students[student_id]['subjects_grades']
     
-        output.append(
-            f'Student: {name}\n'
-        )
-        choice = input(f'Add or update grades of {name}?: (y/n) ')
+    output.append(
+        f'Student: {name}\n'
+    )
+    choice = input(f'Add or update grades of {name}?: (y/n) ')
 
-        if choice == 'y':
-            for index, (subject, grade) in enumerate(subject_and_grades.items(), 1):
-                print(str(f"{index}: {subject} - {grade}"))
+    if choice == 'y':
+        for index, (subject, grade) in enumerate(subject_and_grades.items(), 1):
+            print(str(f"{index}: {subject} - {grade}"))
                
-            update_grades = int(input("Enter number to update the grade: "))
-            subjects = list(subject_and_grades.keys())
-            key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
-            new_grade = float(input(f'Enter grades of {key}: '))
+        update_grades = int(input("Enter number to update the grade: "))
+        subjects = list(subject_and_grades.keys())
+        key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
+        new_grade = float(input(f'Enter grades of {key}: '))
 
-            if new_grade >= 5.0:
+        if new_grade >= 5.0:
                 print("Invalid! Grade should not be greater than 5")
-            elif new_grade < 0:
+        elif new_grade < 0:
                 print("Invalid! Grade should not be less than zero")
-            else:
-                subject_and_grades[key] = new_grade
-                print(f"{key} has been updated successfully! New grade: {new_grade}")
-                save()
+        else:
+            subject_and_grades[key] = new_grade
+            print(f"{key} has been updated successfully! New grade: {new_grade}")
+            save()
 
 def search_student():
     pattern_of_id = r"^ST-\d{4}-\d{5}$"
