@@ -1,17 +1,17 @@
 {
     "ST-2025-12345": {
         "name": "C-Jhay N. Zamudio",
-        "average_grade": null,
+        "average_grade": 1.5555555555555556,
         "subjects_grades": {
-            "Mathematics in the Modern World": null,
-            "Filipinohiya at Pambansang Kaunlaran": null,
-            "Calculus 1": null,
-            "Introduction to Industrial Engineering": null,
-            "Computer Fundamentals and Programming": null,
-            "Chemistry for Engineers": null,
-            "Physical Activity Towards Health and Fitness 1": null,
-            "Civic Welfare Training Service 1": null,
-            "Reserved Officer Training Corps 1": null
+            "Mathematics in the Modern World": 2.0,
+            "Filipinohiya at Pambansang Kaunlaran": 1.25,
+            "Calculus 1": 3,
+            "Introduction to Industrial Engineering": 1.5,
+            "Computer Fundamentals and Programming": 1.25,
+            "Chemistry for Engineers": 1.75,
+            "Physical Activity Towards Health and Fitness 1": 1,
+            "Civic Welfare Training Service 1": 1.25,
+            "Reserved Officer Training Corps 1": 1
         }
     }
 }
