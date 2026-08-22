@@ -137,7 +137,7 @@ def add_edit_grades():
             print("Invalid subject number.")
             return
 
-key = subjects[update_grades - 1]
+        key = subjects[update_grades - 1]
 
         subjects = list(subject_and_grades.keys())
         key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
