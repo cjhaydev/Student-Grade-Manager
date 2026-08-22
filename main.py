@@ -24,9 +24,11 @@ def average_grades(student_id):
    
     list_of_grade = []
     for grades in student["subjects_grades"].values():
-        list_of_grade.append(grades)
-        summation_of_grades = sum(list_of_grade)
-        avrg = float(summation_of_grades) / numbers_of_subject
+
+        if grades is not None:
+            list_of_grade.append(grades)
+            summation_of_grades = sum(list_of_grade)
+            avrg = float(summation_of_grades) / numbers_of_subject
 
     student["average_grade"] = float(avrg)
 
@@ -46,7 +48,7 @@ def add_student():
         print("Invalid ID format.")
         return False
 
-    pattern_of_name = r"[A-Za-z-]+\s[A-Za-z]\.\s[A-Za-z]+"
+    pattern_of_name = pattern_of_name = r"^[A-Za-z-]+(?:\s[A-Za-z.-]+)+$"
     name = input("Enter your name: ").title()
 
     if not re.fullmatch(pattern_of_name, name):
@@ -98,15 +100,19 @@ def view_students():
         f"ID: {student_id}\n"
         f"Name: {name}\n"
         f"Average Grades: {grade}")
-    return print(f"{'\n\n'.join(output)}")
+    print(f"{'\n\n'.join(output)}")
 
 #Student: Juan
 #Subject: Mathematics
 #Grade: 92
 def add_edit_grades():
-    output = []
     pattern_of_id = r"^ST-\d{4}-\d{5}$"
     student_id = input("Enter your student ID: ")
+
+    if student_id not in students:
+        print("Student not found")
+        return False
+
             
     if not re.fullmatch(pattern_of_id, student_id):
         print("Invalid ID format.")
@@ -114,10 +120,8 @@ def add_edit_grades():
 
     name = students[student_id]['name']
     subject_and_grades =  students[student_id]['subjects_grades']
-    
-    output.append(
-        f'Student: {name}\n'
-    )
+
+    print(f"Student: {name}")
     choice = input(f'Add or update grades of {name}?: (y/n) ')
 
     if choice == 'y':
@@ -127,7 +131,11 @@ def add_edit_grades():
         update_grades = int(input("Enter number to update the grade: "))
         subjects = list(subject_and_grades.keys())
         key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
-        new_grade = float(input(f'Enter grades of {key}: '))
+
+        try:
+            new_grade = float(input(f'Enter grades of {key}: '))
+        except ValueError:
+            print("Grades should be a number")
 
         if new_grade >= 5.0:
                 print("Invalid! Grade should not be greater than 5")
