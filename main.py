@@ -107,13 +107,12 @@ def add_edit_grades():
     pattern_of_id = r"^ST-\d{4}-\d{5}$"
     student_id = input("Enter your student ID: ")
 
-    if student_id not in students:
-        print("Student not found")
-        return False
-
-            
     if not re.fullmatch(pattern_of_id, student_id):
         print("Invalid ID format.")
+        return False
+
+    if student_id not in students:
+        print("Student not found")
         return False
 
     name = students[student_id]['name']
