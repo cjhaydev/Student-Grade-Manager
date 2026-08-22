@@ -46,7 +46,7 @@ def add_student():
         print("Invalid ID format.")
         return False
 
-    pattern_of_name = pattern_of_name = r"^[A-Za-z-]+(?:\s[A-Za-z.-]+)+$"
+    pattern_of_name = r"^[A-Za-z-]+(?:\s[A-Za-z.-]+)+$"
     name = input("Enter your name: ").title()
 
     if not re.fullmatch(pattern_of_name, name):
@@ -125,8 +125,13 @@ def add_edit_grades():
     if choice == 'y':
         for index, (subject, grade) in enumerate(subject_and_grades.items(), 1):
             print(str(f"{index}: {subject} - {grade}"))
-               
-        update_grades = int(input("Enter number to update the grade: "))
+
+        try:
+            update_grades = int(input("Enter number to update the grade: "))
+        except (ValueError, IndexError):
+            print("Something went wrong")
+
+
         subjects = list(subject_and_grades.keys())
         key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
 
@@ -134,8 +139,9 @@ def add_edit_grades():
             new_grade = float(input(f'Enter grades of {key}: '))
         except ValueError:
             print("Grades should be a number")
+            return
 
-        if new_grade >= 5.0:
+        if new_grade > 5.0:
                 print("Invalid! Grade should not be greater than 5")
         elif new_grade < 0:
                 print("Invalid! Grade should not be less than zero")
