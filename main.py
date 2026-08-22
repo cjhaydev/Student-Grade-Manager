@@ -22,11 +22,11 @@ def average_grades(student_id):
     average = sum(grades) / len(grades) if grades else None
 
     student["average_grade"] = average
-    save()
-
+    
 def refresh_average():
     for student_id in students:
         average_grades(student_id)
+    save()
 
 def add_student():
     pattern_of_id = r"^ST-\d{4}-\d{5}$"
