@@ -17,20 +17,18 @@ def save():
 def average_grades(student_id):
     student = students.get(student_id)
 
-    numbers_of_subject = []
-    for numbers in (student["subjects_grades"].keys()):
-        numbers_of_subject.append(numbers)
-    numbers_of_subject= len(numbers_of_subject)
-   
-    list_of_grade = []
-    for grades in student["subjects_grades"].values():
+    grades = []
 
-        if grades is not None:
-            list_of_grade.append(grades)
-            summation_of_grades = sum(list_of_grade)
-            avrg = float(summation_of_grades) / numbers_of_subject
+    for grade in student["subjects_grades"].values():
+        if grade is not None:
+            grades.append(grade)
 
-    student["average_grade"] = float(avrg)
+    if grades:
+        average = sum(grades) / len(grades)
+    else:
+        average = None
+
+    student["average_grade"] = average
 
     save()
 
