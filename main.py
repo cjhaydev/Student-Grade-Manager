@@ -127,9 +127,17 @@ def add_edit_grades():
 
         try:
             update_grades = int(input("Enter number to update the grade: "))
-        except (ValueError, IndexError):
-            print("Something went wrong")
+        except ValueError:
+            print("Please enter a valid number.")
+            return
 
+        subjects = list(subject_and_grades.keys())
+
+        if update_grades < 1 or update_grades > len(subjects):
+            print("Invalid subject number.")
+            return
+
+key = subjects[update_grades - 1]
 
         subjects = list(subject_and_grades.keys())
         key = (subjects[update_grades-1]) #Pangalan ng subject -> string siya
